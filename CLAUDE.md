@@ -30,5 +30,6 @@ php artisan test
 ## Κανόνες
 - Κείμενα στα ελληνικά, σχόλια κώδικα στα ελληνικά, ονόματα στα αγγλικά.
 - Κάθε κίνηση σέβεται `prefers-reduced-motion`. Canvas εφέ σταματούν όταν δεν φαίνονται (IntersectionObserver).
-- Shared hosting: document root → `public/`, χωρίς queue workers/websockets. Email φόρμας: `MAIL_MAILER` (τοπικά `log`).
+- Παραγωγή: VPS 136.144.230.31 με Docker (`deploy/production/`, README «Παραγωγή») — container `xdcinema-web` πίσω από κοινό Caddy, `.env` στο `/opt/xdcinema/env`, ενημέρωση `git push prod main` + `docker compose up -d --build` στον server.
+- Χωρίς queue workers/websockets (document root → `public/`). Email φόρμας: `MAIL_MAILER` (τοπικά `log`).
 - Μην κάνεις commit `.env`, `public/build`, `node_modules`, `vendor`.

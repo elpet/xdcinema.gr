@@ -1,0 +1,17 @@
+# xdcinema.gr → container «xdcinema» (δίκτυο web). Το www κάνει μόνιμη ανακατεύθυνση στο κύριο domain.
+xdcinema.gr {
+	import security
+	encode zstd gzip
+	reverse_proxy xdcinema:80
+}
+
+www.xdcinema.gr {
+	redir https://xdcinema.gr{uri} permanent
+}
+
+xdcinema.136-144-230-31.sslip.io {
+	import security
+	header X-Robots-Tag "noindex, nofollow"
+	encode zstd gzip
+	reverse_proxy xdcinema:80
+}

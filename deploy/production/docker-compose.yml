@@ -1,0 +1,29 @@
+# xdcinema.gr στο VPS (136.144.230.31), πίσω από τον κοινό Caddy του server (δίκτυο Docker «web», alias «xdcinema»).
+# Διάταξη στον server: /opt/xdcinema/app = git clone αυτού του repo · /opt/xdcinema/env = .env παραγωγής (ΟΧΙ στο git)
+# · /opt/xdcinema/storage = logs/sessions/cache (volume).
+#   cd /opt/xdcinema/app && git pull && cd deploy/production && docker compose up -d --build     # ενημέρωση
+#   docker compose logs -f --tail 100
+name: xdcinema
+
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/production/Dockerfile
+    container_name: xdcinema-web
+    restart: unless-stopped
+    volumes:
+      - ${XDCINEMA_DIR:-/opt/xdcinema}/env:/var/www/xdcinema/.env:ro
+      - ${XDCINEMA_DIR:-/opt/xdcinema}/storage:/var/www/xdcinema/storage
+    # όρια: ο server φιλοξενεί και άλλα projects
+    mem_limit: 768m
+    cpus: 1.0
+    networks:
+      web:
+        aliases:
+          - xdcinema
+
+networks:
+  web:
+    external: true
+    name: web
